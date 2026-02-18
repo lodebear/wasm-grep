@@ -28,6 +28,12 @@
 
 #undef dup
 
+#if defined __wasi__ && !defined __wasilibc_unmodified_upstream
+/* The patched wasi-libc headers used in this workspace hide dup declarations.
+   Provide a fallback prototype for gnulib's replacement logic. */
+int dup (int);
+#endif
+
 #if defined _WIN32 && !defined __CYGWIN__
 # if HAVE_MSVC_INVALID_PARAMETER_HANDLER
 static int

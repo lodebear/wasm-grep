@@ -26,6 +26,12 @@
 extern "C" {
 #endif
 
+#if defined __wasi__ && !defined __wasilibc_unmodified_upstream
+/* wasi-libc in this workspace already declares a 2-argument opendirat().
+   Rename gnulib's 4-argument helper to avoid a conflicting declaration. */
+# define opendirat gl_opendirat
+#endif
+
 
 DIR *opendirat (int, char const *, int, int *)
   _GL_ATTRIBUTE_MALLOC _GL_ATTRIBUTE_DEALLOC (closedir, 1);

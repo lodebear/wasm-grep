@@ -27,6 +27,12 @@
 
 #undef dup2
 
+#if defined __wasi__ && !defined __wasilibc_unmodified_upstream
+/* The patched wasi-libc headers used in this workspace hide dup2 declarations.
+   Provide a fallback prototype for gnulib's replacement logic. */
+int dup2 (int, int);
+#endif
+
 #if defined _WIN32 && ! defined __CYGWIN__
 
 /* Get declarations of the native Windows API functions.  */

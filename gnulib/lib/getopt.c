@@ -46,7 +46,8 @@
 /* When used standalone, flockfile and funlockfile might not be
    available.  */
 # if (!defined _POSIX_THREAD_SAFE_FUNCTIONS \
-      || (defined _WIN32 && ! defined __CYGWIN__))
+      || (defined _WIN32 && ! defined __CYGWIN__) \
+      || defined __wasi__)
 #  define flockfile(fp) /* nop */
 #  define funlockfile(fp) /* nop */
 # endif

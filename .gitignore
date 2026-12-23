@@ -72,3 +72,5 @@ THANKS
 !/lib/colorize-posix.c
 !/lib/colorize-w32.c
 !/lib/colorize.h
+
+/build-wasip2/
